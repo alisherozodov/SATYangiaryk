@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#EEF1F5">
+<title>SAT Yangiaryk</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#172A45;
+    --ink-soft:#3B4A61;
+    --paper:#EEF1F5;
+    --paper-card:#FFFFFF;
+    --paper-alt:#E2E7ED;
+    --rule:#C7D0DA;
+    --red:#A93226;
+    --brass:#8C6A22;
+    --green:#2F5D40;
+    --slate:#4E5563;
+    --serif:'Source Serif 4', Georgia, serif;
+    --sans:'IBM Plex Sans', system-ui, -apple-system, sans-serif;
+    --mono:'IBM Plex Mono', 'Courier New', monospace;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth; -webkit-text-size-adjust:100%; text-size-adjust:100%;}
+  html, body{max-width:100%; overflow-x:hidden;}
+  body{margin:0; font-family:var(--sans); background:var(--paper); color:var(--ink); line-height:1.55; -webkit-font-smoothing:antialiased; -webkit-tap-highlight-color:transparent;}
+  h1,h2,h3,.serif{font-family:var(--serif); font-weight:600; margin:0;}
+  p{margin:0 0 14px;}
+  a{color:inherit;}
+  ul{margin:0;}
+  img{max-width:100%; display:block;}
+  .mono{font-family:var(--mono);}
+  .wrap{max-width:1180px; margin:0 auto; padding-left:max(clamp(18px,4.5vw,32px), env(safe-area-inset-left)); padding-right:max(clamp(18px,4.5vw,32px), env(safe-area-inset-right));}
+
+  /* Page switching */
+  .page{display:none;}
+  .page.active{display:block; animation:fadeIn .35s ease;}
+  @keyframes fadeIn{from{opacity:0; transform:translateY(6px);} to{opacity:1; transform:translateY(0);}}
+  @media (prefers-reduced-motion: reduce){
+    .page.active{animation:none;}
+    html{scroll-behavior:auto;}
+  }
+
+  /* Letterhead navbar */
+  .letterhead{position:sticky; top:0; z-index:50; background:var(--paper);}
+  .letterhead-top{position:relative; display:flex; align-items:center; justify-content:space-between; max-width:1180px; margin:0 auto; padding:16px clamp(18px,4.5vw,32px) 14px; padding-left:max(clamp(18px,4.5vw,32px), env(safe-area-inset-left)); padding-right:max(clamp(18px,4.5vw,32px), env(safe-area-inset-right)); gap:16px;}
+  .wordmark{font-family:var(--serif); font-weight:600; font-size:clamp(.98rem,3.2vw,1.1rem); letter-spacing:.01em; cursor:pointer; flex-shrink:1; min-width:0;}
+  .wordmark small{display:block; font-family:var(--mono); font-size:.6rem; letter-spacing:.14em; color:var(--slate); text-transform:uppercase; margin-top:3px; font-weight:400;}
+  nav.mainnav{display:flex; align-items:center; gap:26px;}
+  nav.mainnav a{font-family:var(--mono); font-size:.74rem; letter-spacing:.08em; text-transform:uppercase; text-decoration:none; color:var(--ink-soft); padding-bottom:5px; border-bottom:2px solid transparent; cursor:pointer; white-space:nowrap;}
+  nav.mainnav a:hover, nav.mainnav a.active{color:var(--ink); border-bottom-color:var(--brass);}
+  nav.mainnav a:focus-visible, .btn:focus-visible, .id-card a:focus-visible{outline:2px solid var(--brass); outline-offset:3px;}
+  .status-dot-wrap{display:flex; align-items:center; gap:8px; font-family:var(--mono); font-size:.68rem; letter-spacing:.08em; text-transform:uppercase; color:var(--green); flex-shrink:0;}
+  .status-dot{width:8px; height:8px; border-radius:50%; background:var(--green); animation:pulse 2.4s infinite;}
+  @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(47,93,64,.45);} 70%{box-shadow:0 0 0 8px rgba(47,93,64,0);} 100%{box-shadow:0 0 0 0 rgba(47,93,64,0);}}
+  @media (prefers-reduced-motion: reduce){.status-dot{animation:none;}}
+  .hairline-double{height:5px; background:repeating-linear-gradient(to bottom, var(--rule) 0 1px, transparent 1px 4px);}
+
+  .navtoggle{display:none;}
+  @media (max-width:880px){
+    nav.mainnav{position:absolute; top:100%; left:0; right:0; max-height:80vh; overflow-y:auto; -webkit-overflow-scrolling:touch; background:var(--paper); border-bottom:1px solid var(--rule); box-shadow:0 16px 28px -20px rgba(23,42,69,.35); flex-direction:column; align-items:stretch; padding:10px clamp(18px,4.5vw,32px) 20px; padding-left:max(clamp(18px,4.5vw,32px), env(safe-area-inset-left)); padding-right:max(clamp(18px,4.5vw,32px), env(safe-area-inset-right)); padding-bottom:max(20px, env(safe-area-inset-bottom)); gap:2px; transform:translateY(-8px); opacity:0; visibility:hidden; pointer-events:none; transition:transform .2s ease, opacity .2s ease, visibility .2s;}
+    nav.mainnav.open{transform:translateY(0); opacity:1; visibility:visible; pointer-events:auto;}
+    nav.mainnav a{width:100%; padding:12px 2px; border-bottom:1px solid var(--rule);}
+    nav.mainnav a:last-child{border-bottom:none;}
+    nav.mainnav a.active{background:var(--paper-alt);}
+    .navtoggle{display:flex; flex-direction:column; gap:5px; background:none; border:none; cursor:pointer; padding:12px; margin:-12px; flex-shrink:0;}
+    .navtoggle span{width:22px; height:2px; background:var(--ink); display:block; transition:transform .2s ease, opacity .2s ease;}
+    .navtoggle[aria-expanded="true"] span:nth-child(1){transform:translateY(7px) rotate(45deg);}
+    .navtoggle[aria-expanded="true"] span:nth-child(2){opacity:0;}
+    .navtoggle[aria-expanded="true"] span:nth-child(3){transform:translateY(-7px) rotate(-45deg);}
+    .status-dot-wrap{display:none;}
+  }
+  @media (prefers-reduced-motion: reduce){
+    nav.mainnav{transition:none;}
+    .navtoggle span{transition:none;}
+  }
+
+  /* Buttons */
+  .btn{display:inline-flex; align-items:center; gap:8px; background:var(--ink); color:var(--paper); font-family:var(--mono); font-size:.74rem; letter-spacing:.06em; text-transform:uppercase; padding:12px 20px; border-radius:4px; border:none; cursor:pointer; text-decoration:none;}
+  .btn:hover{background:var(--ink-soft);}
+  .btn.ghost{background:transparent; color:var(--ink); border:1px solid var(--rule);}
+  .btn.ghost:hover{border-color:var(--brass);}
+
+  /* Hero */
+  .hero{padding-top:clamp(40px,8vw,72px); padding-bottom:clamp(36px,6vw,60px);}
+  .hero-grid{display:grid; grid-template-columns:1.1fr .9fr; gap:clamp(32px,6vw,56px); align-items:start;}
+  @media (max-width:900px){.hero-grid{grid-template-columns:1fr;}}
+  .eyebrow{font-family:var(--mono); font-size:.7rem; letter-spacing:.16em; text-transform:uppercase; color:var(--brass); margin-bottom:16px;}
+  .hero h1{font-size:clamp(1.65rem,6.5vw,2.9rem); line-height:1.16; margin-bottom:20px; word-wrap:break-word;}
+  .lead{font-size:1.02rem; color:var(--ink-soft); max-width:48ch;}
+  .uz-line{font-style:italic; color:var(--slate); font-size:.92rem; border-left:2px solid var(--brass); padding-left:14px; margin:18px 0 26px;}
+  .stat-row{display:flex; gap:clamp(20px,5vw,34px); flex-wrap:wrap; margin-top:34px;}
+  .stat .num{display:block; font-family:var(--mono); font-size:1.4rem; color:var(--ink); font-weight:600;}
+  .stat .label{font-family:var(--mono); font-size:.64rem; letter-spacing:.06em; text-transform:uppercase; color:var(--slate); max-width:16ch; display:inline-block; margin-top:2px;}
+
+  /* Ticket component */
+  .ticket{--tkt-pad:28px; position:relative; background:var(--paper-card); border:1px solid var(--rule); border-radius:5px; padding:var(--tkt-pad) var(--tkt-pad) 26px; box-shadow:0 20px 44px -28px rgba(23,42,69,.4); overflow:hidden;}
+  .ticket .tkt-eyebrow{font-family:var(--mono); font-size:.64rem; letter-spacing:.14em; text-transform:uppercase; color:var(--slate);}
+  .ticket h3{font-size:1.35rem; margin:6px 0 2px;}
+  .tkt-sub{font-family:var(--mono); font-size:.76rem; color:var(--slate); margin-bottom:14px;}
+  .stamp{display:inline-block; padding:5px 12px; border:2px solid currentColor; border-radius:5px; transform:rotate(-5deg); font-family:var(--mono); font-size:.68rem; letter-spacing:.1em; text-transform:uppercase; font-weight:600;}
+  .stamp.green{color:var(--green);}
+  .stamp.red{color:var(--red);}
+  .stamp.brass{color:var(--brass);}
+  .ticket-divider{border:none; border-top:2px dashed var(--rule); margin:18px 0; position:relative;}
+  .ticket-divider::before,.ticket-divider::after{content:""; position:absolute; width:18px; height:18px; background:var(--paper); border-radius:50%; top:-9px;}
+  .ticket-divider::before{left:calc(var(--tkt-pad) * -1 - 1px);}
+  .ticket-divider::after{right:calc(var(--tkt-pad) * -1 - 1px);}
+  .tkt-row{display:flex; justify-content:space-between; flex-wrap:wrap; gap:4px 16px; font-size:.86rem; padding:6px 0;}
+  .tkt-row .k{color:var(--slate); font-family:var(--mono); font-size:.68rem; text-transform:uppercase; letter-spacing:.06em; padding-top:2px; flex-shrink:0;}
+  .tkt-row .v{text-align:right; font-weight:500; word-break:break-word;}
+  .tkt-code{margin-top:18px; font-family:var(--mono); font-size:.62rem; letter-spacing:.08em; color:var(--slate); word-break:break-word;}
+  .barcode{display:flex; align-items:flex-end; gap:2px; height:20px; margin-top:6px;}
+  .barcode span{display:block; background:var(--ink-soft); height:100%;}
+  @media (max-width:480px){
+    .ticket{--tkt-pad:20px;}
+  }
+
+  .req-list{list-style:none; padding:0; margin:14px 0 0; font-size:.85rem;}
+  .req-list li{padding:4px 0 4px 22px; position:relative; color:var(--ink-soft);}
+  .req-list li::before{content:"✓"; position:absolute; left:0; color:var(--green); font-weight:700;}
+
+  /* Generic section */
+  .section{padding-top:clamp(40px,7vw,60px); padding-bottom:clamp(40px,7vw,60px);}
+  .section-head{max-width:640px; margin-bottom:clamp(26px,5vw,38px);}
+  .section-head h2{font-size:clamp(1.5rem,4.5vw,1.9rem); margin-bottom:10px;}
+  .section-head p{color:var(--slate); margin-bottom:0;}
+  .crumb{font-family:var(--mono); font-size:.7rem; color:var(--slate); text-transform:uppercase; letter-spacing:.06em; margin-bottom:20px;}
+  .crumb a{cursor:pointer; text-decoration:underline;}
+
+  /* Details page */
+  .details-grid{display:grid; grid-template-columns:1.2fr .8fr; gap:clamp(28px,5vw,44px);}
+  @media (max-width:860px){.details-grid{grid-template-columns:1fr;}}
+  .facts-list{border-top:1px solid var(--rule);}
+  .facts-list .row{display:flex; justify-content:space-between; flex-wrap:wrap; padding:14px 0; border-bottom:1px solid var(--rule); gap:4px 16px;}
+  .facts-list .k{font-family:var(--mono); font-size:.7rem; text-transform:uppercase; letter-spacing:.06em; color:var(--slate); flex-shrink:0; padding-top:2px;}
+  .facts-list .v{text-align:right; font-weight:500; word-break:break-word;}
+  .side-title{font-size:1.05rem; margin-bottom:6px;}
+
+  /* Courses */
+  .courses-grid{display:grid; grid-template-columns:1fr 1fr; gap:clamp(20px,4vw,28px);}
+  @media (max-width:860px){.courses-grid{grid-template-columns:1fr;}}
+
+  /* Teachers */
+  .teacher-grid{display:grid; grid-template-columns:1fr 1fr; gap:clamp(20px,4vw,28px);}
+  @media (max-width:760px){.teacher-grid{grid-template-columns:1fr;}}
+  .id-card{background:var(--paper-card); border:1px solid var(--rule); border-radius:6px; padding:clamp(20px,4vw,26px); display:flex; gap:20px;}
+  .avatar{width:92px; height:92px; border:1px solid var(--rule); border-radius:4px; background:repeating-linear-gradient(45deg, var(--paper-alt) 0 2px, transparent 2px 7px), var(--paper); display:flex; align-items:center; justify-content:center; font-family:var(--serif); font-size:1.7rem; font-weight:600; color:var(--ink-soft); flex-shrink:0;}
+  .avatar-img{width:92px; height:92px; object-fit:cover; border-radius:4px; border:1px solid var(--rule); flex-shrink:0;}
+  .id-meta{font-family:var(--mono); font-size:.64rem; color:var(--slate); letter-spacing:.06em; text-transform:uppercase; margin-top:8px;}
+  .id-scores{margin-top:12px; display:flex; gap:20px; flex-wrap:wrap;}
+  .id-scores .n{display:block; font-family:var(--mono); font-size:1.1rem; font-weight:600; color:var(--ink);}
+  .id-scores .l{font-family:var(--mono); font-size:.6rem; color:var(--slate); text-transform:uppercase; letter-spacing:.05em;}
+  .id-bio{font-size:.86rem; color:var(--ink-soft); margin-top:12px; margin-bottom:0;}
+  @media (max-width:380px){
+    .id-card{flex-wrap:wrap;}
+    .id-card img, .id-card .avatar{width:72px; height:72px;}
+  }
+
+  /* About / charter */
+  .charter{background:var(--paper-card); border:1px solid var(--rule); border-radius:6px; padding:clamp(24px,5vw,40px); max-width:760px;}
+  .charter h3{font-size:1.2rem; margin-bottom:16px;}
+  .values-list{columns:2; column-gap:28px; list-style:none; padding:0; font-size:.88rem; margin-top:20px;}
+  @media (max-width:600px){.values-list{columns:1;}}
+  .values-list li{padding:8px 0; border-bottom:1px dashed var(--rule); break-inside:avoid;}
+  .signature-block{margin-top:30px; display:flex; gap:44px; flex-wrap:wrap; font-family:var(--serif); font-style:italic; color:var(--ink-soft); font-size:.95rem;}
+  .contact-block{margin-top:34px;}
+  .contact-block p{color:var(--ink-soft);}
+  .contact-block a{text-decoration:underline;}
+
+  footer{border-top:1px solid var(--rule); padding:clamp(28px,5vw,40px) 0; padding-bottom:max(clamp(28px,5vw,40px), env(safe-area-inset-bottom)); margin-top:10px;}
+  .footer-grid{display:flex; justify-content:space-between; flex-wrap:wrap; gap:20px 24px; font-size:.82rem; color:var(--slate);}
+  .footer-grid a{text-decoration:none; color:var(--ink-soft);}
+  .footer-grid a:hover{color:var(--ink);}
+  @media (max-width:600px){
+    .footer-grid{flex-direction:column; gap:16px;}
+  }
+</style>
+</head>
+<body>
+
+<header class="letterhead">
+  <div class="letterhead-top">
+    <div class="wordmark" data-nav="home">SAT Yangiaryk<small>Est. 2026</small></div>
+    <button class="navtoggle" id="navToggle" aria-label="Toggle menu" aria-expanded="false" aria-controls="mainNav"><span></span><span></span><span></span></button>
+    <nav class="mainnav" id="mainNav">
+      <a data-nav="home" class="active">Home</a>
+      <a data-nav="details">Course Details</a>
+      <a data-nav="courses">Courses</a>
+      <a data-nav="teachers">Teachers</a>
+      <a data-nav="school">About</a>
+    </nav>
+    <div class="status-dot-wrap"><span class="status-dot"></span>Enrolling Now</div>
+  </div>
+  <div class="hairline-double"></div>
+</header>
+
+<main>
+
+  <!-- HOME -->
+  <section id="page-home" class="page active">
+    <div class="wrap hero">
+      <div class="hero-grid">
+        <div>
+          <div class="eyebrow">SAT Yangiaryk</div>
+          <h1>Digital SAT preparation, structured and measured.</h1>
+          <p class="lead">Two groups. Two instructors with SAT scores within the perfect range. A defined path toward a competitive Digital SAT result.</p>
+          <p class="uz-line">SAT orqali grant va ustama olish imkoniyati endi Yangiariqda ham mavjud.</p>
+          <a class="btn ghost" data-nav="courses">View All Courses</a>
+          <div class="stat-row">
+            <div class="stat"><span class="num">2</span><span class="label">Instructors, both current students</span></div>
+            <div class="stat"><span class="num">780–790</span><span class="label">Instructor SAT Math scores</span></div>
+            <div class="stat"><span class="num">1200+</span><span class="label">Foundation 1 target score</span></div>
+          </div>
+        </div>
+
+        <div class="ticket">
+          <div class="tkt-eyebrow">Now Enrolling</div>
+          <h3>SAT Foundation 2</h3>
+          <div class="tkt-sub">Achieve your dream score.</div>
+          <span class="stamp brass">Enrolling</span>
+          <hr class="ticket-divider">
+          <div class="tkt-row"><span class="k">Starts</span><span class="v">15 Jul 2026</span></div>
+          <div class="tkt-row"><span class="k">Goal</span><span class="v">SAT 1200+</span></div>
+          <div class="tkt-row"><span class="k">Instructors</span><span class="v">A. A'zamjon · Kh. Zufarbek</span></div>
+          <div class="tkt-row"><span class="k">Ready for</span><span class="v">August SAT</span></div>
+          <a class="btn" data-nav="details" style="margin-top:18px;">View Course Details →</a>
+          <div class="tkt-code">
+            TICKET NO. YQ-F2-2026
+            <div class="barcode">
+              <span style="width:2px"></span><span style="width:4px"></span><span style="width:1px"></span>
+              <span style="width:6px"></span><span style="width:2px"></span><span style="width:3px"></span>
+              <span style="width:5px"></span><span style="width:2px"></span><span style="width:4px"></span>
+              <span style="width:1px"></span><span style="width:3px"></span><span style="width:2px"></span>
+              <span style="width:5px"></span><span style="width:2px"></span><span style="width:1px"></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- COURSE DETAILS -->
+  <section id="page-details" class="page">
+    <div class="wrap section">
+      <div class="crumb"><a data-nav="home">Home</a> / <a data-nav="courses">Courses</a> / Foundation 2</div>
+      <div class="section-head">
+        <div class="eyebrow">Foundation 2 · Way to Success</div>
+        <h2>SAT Foundation 2 <span class="stamp brass" style="font-size:.58rem; vertical-align:middle; transform:rotate(-4deg);">Enrolling</span></h2>
+        <p>An SAT course for participants who are aiming to reach the 1200+ range within a single exam cycle.</p>
+      </div>
+      <div class="details-grid">
+        <div class="facts-list">
+          <div class="row"><span class="k">Goal</span><span class="v">SAT 1200+</span></div>
+          <div class="row"><span class="k">Instructors</span><span class="v">A. A'zamjon (SAT Math 790), Kh. Zufarbek (SAT Math 780)</span></div>
+          <div class="row"><span class="k">Lessons start</span><span class="v">15 July 2026</span></div>
+          <div class="row"><span class="k">Group ready for</span><span class="v">August SAT</span></div>
+          <div class="row"><span class="k">Format</span><span class="v">Offline sessions</span></div>
+          <div class="row"><span class="k">Intended for</span><span class="v">Anyone aiming for Math 700+ and SAT 1200+ score</span></div>
+        </div>
+        <div>
+          <h3 class="serif side-title">Requirements</h3>
+          <ul class="req-list">
+            <li>English level of B2 or higher</li>
+            <li>Basic math skills (school program)</li>
+            <li>You'll have to go through a diagnostic test before admission</li>
+          </ul>
+          <a class="btn" href="https://t.me/zufarbek_khudaynazarov" style="margin-top:26px;">Register for the course →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- COURSES -->
+  <section id="page-courses" class="page">
+    <div class="wrap section">
+      <div class="section-head">
+        <div class="eyebrow">Current Groups</div>
+        <h2>Courses</h2>
+        <p>Two groups currently run at the Centre, each with a stated score target, a named instructor, and a defined exam date.</p>
+      </div>
+      <div class="courses-grid">
+
+        <div class="ticket course-card">
+          <div class="tkt-eyebrow">Foundation Track</div>
+          <h3>SAT Foundation 1</h3>
+          <div class="tkt-sub">Grades 8, 9, 10, 11</div>
+          <span class="stamp green">Ongoing</span>
+          <hr class="ticket-divider">
+          <div class="tkt-row"><span class="k">Goal</span><span class="v">SAT 1200+</span></div>
+          <div class="tkt-row"><span class="k">Instructor</span><span class="v">Kh. Zufarbek</span></div>
+          <div class="tkt-row"><span class="k">Started</span><span class="v">22 Jun 2026</span></div>
+          <div class="tkt-row"><span class="k">Ready for</span><span class="v">September SAT</span></div>
+          <ul class="req-list">
+            <li>English level of B2 or higher</li>
+            <li>Basic foundation in mathematics</li>
+            <li>High dedication and discipline</li>
+          </ul>
+        </div>
+
+        <div class="ticket course-card">
+          <div class="tkt-eyebrow">Foundation Track</div>
+          <h3>SAT Math</h3>
+          <div class="tkt-sub">For Teachers</div>
+          <span class="stamp green">Ongoing</span>
+          <hr class="ticket-divider">
+          <div class="tkt-row"><span class="k">Goal</span><span class="v">SAT Math 750+</span></div>
+          <div class="tkt-row"><span class="k">Instructor</span><span class="v">A. A'zamjon · Kh. Zufarbek</span></div>
+          <div class="tkt-row"><span class="k">Started</span><span class="v">23 Jun 2026</span></div>
+          <div class="tkt-row"><span class="k">Ready for</span><span class="v">August SAT</span></div>
+          <ul class="req-list">
+            <li>English level of B2 or higher</li>
+            <li>Basic foundation in mathematics</li>
+            <li>High dedication and discipline</li>
+          </ul>
+        </div>
+
+        <div class="ticket course-card">
+          <div class="tkt-eyebrow">Way to Success</div>
+          <h3>SAT Foundation 2</h3>
+          <div class="tkt-sub">Grade 8, 9, 10, 11</div>
+          <span class="stamp brass">Enrolling</span>
+          <hr class="ticket-divider">
+          <div class="tkt-row"><span class="k">Goal</span><span class="v">1200+ Digital SAT</span></div>
+          <div class="tkt-row"><span class="k">Instructors</span><span class="v">Kh. Zufarbek</span></div>
+          <div class="tkt-row"><span class="k">Starts</span><span class="v">15 Jul 2026</span></div>
+          <div class="tkt-row"><span class="k">Ready for</span><span class="v">September SAT</span></div>
+          <ul class="req-list">
+            <li>English level of B2 or higher</li>
+            <li>Basic foundation in mathematics</li>
+            <li>High dedication and discipline</li>
+          </ul>
+          <a class="btn ghost" data-nav="details" style="margin-top:16px;">Full Details →</a>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- TEACHERS -->
+  <section id="page-teachers" class="page">
+    <div class="wrap section">
+      <div class="section-head">
+        <div class="eyebrow">Faculty</div>
+        <h2>Teachers</h2>
+        <p>Both instructors are current students who co-founded the Centre after achieving their own SAT and IELTS scores.</p>
+      </div>
+      <div class="teacher-grid">
+
+        <div class="id-card">
+          <!-- Replace this div with  once a photo is available -->
+          <img class="avatar-img" src="zufarbek.jpg" alt="Kh. Zufarbek">
+          <!-- <div class="avatar">KZ</div> -->
+          <div>
+            <h3 class="serif" style="font-size:1.15rem;">Kh. Zufarbek</h3>
+            <div class="id-meta">Co-Founder &amp; Instructor · Student · Faculty ID 01</div>
+            <div class="id-scores">
+              <div><span class="n">9.0</span><span class="l">IELTS Reading</span></div>
+              <div><span class="n">780</span><span class="l">SAT Math</span></div>
+            </div>
+            <p class="id-bio">Instructs SAT Foundation 1 and SAT Foundation 2.</p>
+          </div>
+        </div>
+
+        <div class="id-card">
+          <!-- Replace this div with once a photo is available -->
+          <img class="avatar-img" src="azamjon.jpg" alt="A. A'zamjon">
+          <!-- <div class="avatar">AA</div> -->
+          <div>
+            <h3 class="serif" style="font-size:1.15rem;">A. A'zamjon</h3>
+            <div class="id-meta">Co-Founder &amp; Instructor · Student · Faculty ID 02</div>
+            <div class="id-scores">
+              <div><span class="n">790</span><span class="l">SAT Math</span></div>
+            </div>
+            <p class="id-bio">Instructs SAT Math for teachers.</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- SCHOOL / ABOUT -->
+  <section id="page-school" class="page">
+    <div class="wrap section">
+      <div class="section-head">
+        <div class="eyebrow">About</div>
+        <h2>The Centre</h2>
+      </div>
+
+      <div class="charter">
+        <h3 class="serif">Founding Charter</h3>
+        <p>The SAT Yangiaryk was founded in 2026 by A. A'zamjon and Kh. Zufarbek, two students who set out to bring structured Digital SAT preparation to Yangiaryk, Khorezm Region.</p>
+        <p>The Centre currently runs two groups: SAT Foundation 1, for students in grades 9 through 11, and SAT Foundation 2, a math-intensive track for teachers preparing for the SAT Math section. Each group is organized around a stated score target and a fixed exam date.</p>
+        <ul class="values-list">
+          <li>Score-targeted curriculum</li>
+          <li>Instruction from top-scoring students</li>
+          <li>Defined entry requirements per group</li>
+          <li>Groups scheduled around specific exam dates</li>
+        </ul>
+        <div class="signature-block">
+          <span>A. A'zamjon<br>Co-Founder</span>
+          <span>Kh. Zufarbek<br>Co-Founder</span>
+        </div>
+      </div>
+
+      <div class="contact-block">
+        <h3 class="serif" style="font-size:1.05rem;">Location &amp; Contact</h3>
+        <p>Yangiariq, Xorazm Region, Uzbekistan</p>
+        <p>Telegram: <a href="https://t.me/zufarbek_khudaynazarov" target="_blank" rel="noopener">@zufarbek_khudaynazarov</a> · <a href="https://t.me/amatov_017" target="_blank" rel="noopener">@amatov_017</a></p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap footer-grid">
+    <div>SAT Yangiaryk<br>Khorezm Region, Uzbekistan</div>
+    <div>Telegram<br><a href="https://t.me/zufarbek_khudaynazarov" target="_blank" rel="noopener">@zufarbek_khudaynazarov</a> · <a href="https://t.me/amatov_017" target="_blank" rel="noopener">@amatov_017</a></div>
+    <div>© 2026 SAT Yangiaryk</div>
+  </div>
+</footer>
+
+<script>
+  var mainNav = document.getElementById('mainNav');
+  var navToggle = document.getElementById('navToggle');
+
+  function closeMenu(){
+    mainNav.classList.remove('open');
+    navToggle.setAttribute('aria-expanded', 'false');
+  }
+
+  function navigateTo(id){
+    document.querySelectorAll('.page').forEach(function(p){ p.classList.remove('active'); });
+    var target = document.getElementById('page-' + id);
+    if(target){ target.classList.add('active'); }
+    document.querySelectorAll('.mainnav [data-nav]').forEach(function(a){
+      a.classList.toggle('active', a.dataset.nav === id);
+    });
+    window.scrollTo({top:0, behavior:'smooth'});
+    history.replaceState(null, '', '#' + id);
+    closeMenu();
+  }
+
+  document.querySelectorAll('[data-nav]').forEach(function(el){
+    el.addEventListener('click', function(e){
+      e.preventDefault();
+      navigateTo(el.dataset.nav);
+    });
+  });
+
+  navToggle.addEventListener('click', function(){
+    var isOpen = mainNav.classList.toggle('open');
+    navToggle.setAttribute('aria-expanded', String(isOpen));
+  });
+
+  document.addEventListener('keydown', function(e){
+    if(e.key === 'Escape') closeMenu();
+  });
+
+  document.addEventListener('click', function(e){
+    if(mainNav.classList.contains('open') && !mainNav.contains(e.target) && e.target !== navToggle && !navToggle.contains(e.target)){
+      closeMenu();
+    }
+  });
+
+  window.addEventListener('resize', function(){
+    if(window.innerWidth > 880) closeMenu();
+  });
+
+  window.addEventListener('DOMContentLoaded', function(){
+    var hash = window.location.hash.replace('#', '');
+    navigateTo(hash || 'home');
+  });
+</script>
+
+</body>
+</html>
